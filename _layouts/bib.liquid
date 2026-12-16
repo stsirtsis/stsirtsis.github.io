@@ -205,9 +205,11 @@
       {{ periodical | strip }}
     </div>
     <!-- NOTE: the following is commented out because I introduced new behavior for entry.note -->
-    <!-- <div class="periodical">
-      {{ entry.note | strip }}
-    </div> -->
+    <!--
+      <div class="periodical">
+        {{ entry.note | strip }}
+      </div>
+    -->
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -363,7 +365,7 @@
 
     <!-- NOTE: make (originally hidden) note appear below publication after button press -->
     {% if entry.note -%}
-    <!-- Hidden note block -->
+      <!-- Hidden note block -->
       <div class="bibnote hidden">
         <p>{{ entry.note }}</p>
       </div>

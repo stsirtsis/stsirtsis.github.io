@@ -1,5 +1,9 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
+
+# keep hooks away from vendored/minified files (mirrors .prettierignore)
+exclude: '(\.min\.(js|css)|\.map$|^lighthouse_results/|^assets/js/search/|^assets/plotly/demo\.html|^assets/css/main\.scss|^assets/js/search-data\.js|^assets/js/distillpub/template\.v2\.js|^_posts/2015-10-20-math\.md)'
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.3.0
@@ -8,3 +12,13 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
+  # Use the repo's own pinned Prettier (package.json) so the hook formats
+  # exactly like `npx prettier . --write` — run `npm install` once first.
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: npx prettier --write .
+        language: system
+        pass_filenames: false
+        always_run: true
